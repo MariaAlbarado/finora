@@ -1,0 +1,18 @@
+.containerPrincipal {
+  display: flex;
+  min-height: 100vh;
+}
+
+.containerSidebar {
+  width: 250px;
+  background-color: #592c99;
+  color: white;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.containerMain {
+  flex: 1;
+  background-color: #f5effc;
+  padding: 24px;
+}
