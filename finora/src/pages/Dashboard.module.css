@@ -8,7 +8,18 @@
 .containerSidebar {
   width: 220px;
   flex-shrink: 0;
-  background-color: #592c99;
+  background:
+    radial-gradient(
+      circle at 110% 80%,
+      rgba(255, 255, 255, 0.04) 0 90px,
+      transparent 91px
+    ),
+    radial-gradient(
+      circle at 110% 80%,
+      rgba(255, 255, 255, 0.04) 0 130px,
+      transparent 131px
+    ),
+    linear-gradient(160deg, #6935a8 0%, #592c99 45%, #36155c 100%);
   color: white;
   padding: 18px;
   box-sizing: border-box;
@@ -17,17 +28,22 @@
 }
 
 .logo {
+  width: 100%;
+  text-align: center;
   margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .logo h2 {
-  font-size: 25px;
+  font-size: 28px;
+  font-weight: 700;
   margin: 0;
   color: white;
 }
 
 .logo p {
-  font-size: 11px;
+  font-size: 12px;
   color: #d9c5f2;
   margin: 5px 0 0;
 }
@@ -62,12 +78,58 @@
   font-size: 18px;
 }
 
+.containerIA {
+  margin-top: auto;
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.3s;
+}
+
+.containerIA:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.tituloIA {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.tituloIA h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.iconeIA {
+  font-size: 26px;
+  color: #d9c5f2;
+  flex-shrink: 0;
+}
+
+.containerIA p {
+  font-size: 12px;
+  color: #f5effc;
+  margin: 0 0 4px;
+}
+
+.emBreve {
+  font-size: 11px;
+  color: #d9c5f2;
+}
+
 .buttonSair {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: auto;
+  margin-top: 0;
   padding: 10px;
   border: 1px solid #d9c5f2;
   border-radius: 8px;
@@ -185,18 +247,38 @@
 .graficoDespesas {
   background-color: white;
   border-radius: 10px;
-  padding: 18px;
+  padding: 15px;
   min-height: 210px;
+  min-width: 0;
   box-sizing: border-box;
   border: 1px solid #e1d5f1;
   box-shadow: 0 4px 12px rgba(89, 44, 153, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .graficoFinanceiro h3,
 .graficoDespesas h3 {
   color: #20152e;
   font-size: 15px;
+  font-weight: 600;
   margin: 0 0 12px;
+}
+
+.graficoFinanceiro :global(.recharts-wrapper),
+.graficoDespesas :global(.recharts-wrapper) {
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.graficoFinanceiro :global(.recharts-cartesian-grid line) {
+  stroke: #eae2f9;
+}
+
+.graficoFinanceiro :global(.recharts-tooltip-wrapper),
+.graficoDespesas :global(.recharts-tooltip-wrapper) {
+  font-size: 12px;
 }
 
 .containerTransacoes {
@@ -274,6 +356,14 @@
   .card h2 {
     font-size: 18px;
   }
+
+  .tituloIA h3 {
+    font-size: 14px;
+  }
+
+  .containerIA p {
+    font-size: 11px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -295,8 +385,13 @@
     gap: 5px;
   }
 
+  .containerIA {
+    margin-top: 20px;
+    margin-bottom: 15px;
+  }
+
   .buttonSair {
-    margin-top: 15px;
+    margin-top: 0;
   }
 
   .containerMain {
@@ -337,6 +432,11 @@
   }
 
   .containerTransacoes {
+    padding: 12px;
+  }
+
+  .graficoFinanceiro,
+  .graficoDespesas {
     padding: 12px;
   }
 }

@@ -12,6 +12,40 @@ import {
   FiDollarSign,
 } from "react-icons/fi";
 
+import { HiSparkles } from "react-icons/hi2";
+
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+} from "recharts";
+
+const dadosFinanceiros = [
+  { mes: "Jul", receitas: 4000, despesas: 2000 },
+  { mes: "Ago", receitas: 5000, despesas: 2800 },
+  { mes: "Set", receitas: 4500, despesas: 1800 },
+  { mes: "Out", receitas: 5500, despesas: 3000 },
+  { mes: "Nov", receitas: 4800, despesas: 2500 },
+  { mes: "Dez", receitas: 6000, despesas: 1750 },
+];
+
+const dadosDespesas = [
+  { nome: "Alimentação", valor: 600 },
+  { nome: "Moradia", valor: 500 },
+  { nome: "Transporte", valor: 400 },
+  { nome: "Lazer", valor: 250 },
+];
+
+const cores = ["#6935a8", "#a47bd4", "#d9c5f2", "#d05e79"];
+
 function Dashboard() {
   return (
     <div className={styles.containerPrincipal}>
@@ -43,6 +77,16 @@ function Dashboard() {
             </li>
           </ul>
         </nav>
+
+        <div className={styles.containerIA}>
+          <div className={styles.tituloIA}>
+            <HiSparkles className={styles.iconeIA} />
+            <h3>AlbarFin AI</h3>
+          </div>
+
+          <p>Sua inteligência financeira.</p>
+          <span className={styles.emBreve}>Em breve</span>
+        </div>
 
         <button className={styles.buttonSair}>
           <FiLogOut /> Sair da conta
@@ -84,10 +128,61 @@ function Dashboard() {
         <section className={styles.containerGraficos}>
           <div className={styles.graficoFinanceiro}>
             <h3>Movimentação financeira</h3>
+
+            <ResponsiveContainer width="100%" height={160}>
+              <BarChart data={dadosFinanceiros}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+
+                <XAxis dataKey="mes" fontSize={12} />
+
+                <YAxis fontSize={11} />
+
+                <Tooltip />
+
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+
+                <Bar
+                  dataKey="receitas"
+                  name="Receitas"
+                  fill="#6935a8"
+                  radius={[4, 4, 0, 0]}
+                />
+
+                <Bar
+                  dataKey="despesas"
+                  name="Despesas"
+                  fill="#d9c5f2"
+                  radius={[4, 4, 0, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
 
           <div className={styles.graficoDespesas}>
             <h3>Despesas por categoria</h3>
+
+            <ResponsiveContainer width="100%" height={160}>
+              <PieChart>
+                <Pie
+                  data={dadosDespesas}
+                  dataKey="valor"
+                  nameKey="nome"
+                  cx="50%"
+                  cy="45%"
+                  innerRadius={30}
+                  outerRadius={50}
+                  paddingAngle={3}
+                >
+                  {dadosDespesas.map((item, index) => (
+                    <Cell key={item.nome} fill={cores[index % cores.length]} />
+                  ))}
+                </Pie>
+
+                <Tooltip />
+
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+              </PieChart>
+            </ResponsiveContainer>
           </div>
         </section>
 
