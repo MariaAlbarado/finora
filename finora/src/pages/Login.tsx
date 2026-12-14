@@ -3,7 +3,16 @@ import { FiMail, FiLock, FiEye } from "react-icons/fi";
 import { FaChartSimple } from "react-icons/fa6";
 import financas from "../assets/financas.png";
 
+import { useState } from "react";
+
 function Login() {
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+
+  function fazerLogin() {
+    console.log(email);
+  }
+
   return (
     <main className={styles.pagina}>
       <div className={styles.container}>
@@ -50,6 +59,8 @@ function Login() {
                     id="email"
                     type="email"
                     placeholder="Digite seu e-mail"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
               </div>
@@ -64,6 +75,8 @@ function Login() {
                     id="senha"
                     type="password"
                     placeholder="Digite sua senha"
+                    value={senha}
+                    onChange={(e) => setSenha(e.target.value)}
                   />
 
                   <FiEye />
@@ -74,7 +87,11 @@ function Login() {
                 Esqueceu sua senha?
               </button>
 
-              <button type="button" className={styles.botaoEntrar}>
+              <button
+                type="button"
+                className={styles.botaoEntrar}
+                onClick={fazerLogin}
+              >
                 Entrar
               </button>
             </form>
