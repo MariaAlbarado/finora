@@ -189,6 +189,14 @@
   box-shadow: 0 0 0 3px #eee3fc;
 }
 
+/* Mensagens de validação */
+.erro {
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
 .esqueceuSenha,
 .criarConta,
 .botaoEntrar {

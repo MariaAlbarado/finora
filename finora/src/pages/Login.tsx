@@ -2,15 +2,37 @@ import styles from "./Login.module.css";
 import { FiMail, FiLock, FiEye } from "react-icons/fi";
 import { FaChartSimple } from "react-icons/fa6";
 import financas from "../assets/financas.png";
-
 import { useState } from "react";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
 
+  const [erroEmail, setErroEmail] = useState("");
+  const [erroSenha, setErroSenha] = useState("");
+
   function fazerLogin() {
-    console.log(email);
+    setErroEmail("");
+    setErroSenha("");
+
+    if (email === "") {
+      setErroEmail("Preencha o campo de e-mail!");
+      return;
+    }
+
+    const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!regexEmail.test(email)) {
+      setErroEmail("Digite um e-mail válido!");
+      return;
+    }
+
+    if (senha === "") {
+      setErroSenha("Preencha o campo de senha!");
+      return;
+    }
+
+    console.log("Validações concluídas!");
   }
 
   return (
@@ -63,6 +85,8 @@ function Login() {
                     onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
+
+                {erroEmail && <p className={styles.erro}>{erroEmail}</p>}
               </div>
 
               <div className={styles.grupoCampo}>
@@ -81,6 +105,8 @@ function Login() {
 
                   <FiEye />
                 </div>
+
+                {erroSenha && <p className={styles.erro}>{erroSenha}</p>}
               </div>
 
               <button type="button" className={styles.esqueceuSenha}>
